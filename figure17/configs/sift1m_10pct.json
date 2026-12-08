@@ -1,0 +1,22 @@
+{
+  "description": "Figure 17 (EM, 10% selectivity, recall@10 = 0.957): SIFT1M, synthetic_id_bucket == 5 over 10 buckets, HNSW M=128 efc=200, ef=300, k=10, 100 queries/run, 3 warmup + 100 measured runs, one IAA device (8 engines). run_all.sh sets threads/cpu_ids per thread count.",
+  "dataset": "sift1m",
+  "selectivity_pct": 10,
+  "graph": "/storage5/jykang5/graphs/sift_m128_efc200.bin",
+  "query": "/storage5/jykang5/query/sift1m_query.fvecs",
+  "fidtb_manifest": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/manifest.json",
+  "attribute": "synthetic_id_bucket",
+  "predicates": [
+    {"id": 0, "expression": "synthetic_id_bucket == 5", "expected_match_count": 100000}
+  ],
+  "unique_predicate_counts": [1],
+  "threads": 1,
+  "cpu_ids": [0],
+  "k": 10,
+  "ef": 300,
+  "num_queries": 100,
+  "warmup": 3,
+  "runs": 100,
+  "methods": ["ups_uncoordinated", "ups_cooperative"],
+  "uncoordinated_cache_scope": "run"
+}

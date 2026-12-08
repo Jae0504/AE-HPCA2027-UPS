@@ -1,0 +1,28 @@
+{
+  "description": "Figure 19 inputs remapped to this server's /storage5/jykang5 data. FID/TB manifests of the Figure 16 1% conditions (arXiv: submitter overlay). Payloads are co-located with their manifests.",
+  "numa": 0,
+  "datasets": [
+    {
+      "name": "sift1m",
+      "manifest": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/manifest.json"
+    },
+    {
+      "name": "sift1b",
+      "manifest": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/manifest.json"
+    },
+    {
+      "name": "laion",
+      "manifest": "/storage5/jykang5/fid_tb/laion/manifest.json",
+      "payload": "/storage5/jykang5/fid_tb/laion/laion_payloads.jsonl"
+    },
+    {
+      "name": "hnm",
+      "manifest": "/storage5/jykang5/fid_tb/hnm/manifest.json",
+      "payload": "/storage5/jykang5/fid_tb/hnm/hnm_payloads.jsonl"
+    },
+    {
+      "name": "arxiv",
+      "manifest": "/storage5/jykang5/fid_tb/arxiv/manifest_search_compatible.json"
+    }
+  ]
+}

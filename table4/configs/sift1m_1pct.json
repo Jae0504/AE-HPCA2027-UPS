@@ -1,0 +1,225 @@
+{
+  "description": "Table 4 (concurrent queries with P distinct predicates): SIFT1M, 32 workers on CPUs 0-31 (NUMA 0), predicate t % P per worker over synthetic_id_bucket == 0..31 (1% each), recall-matched efSearch per P within [recall_min, recall_max], k=10, 128 queries/run, 3 warmup + 100 measured runs, one IAA device with 8 engines. Method: UPS (ups_fid_shared).",
+  "dataset": "sift1m",
+  "graph": "/storage5/jykang5/graphs/sift_m128_efc200.bin",
+  "query": "/storage5/jykang5/query/sift1m_query.fvecs",
+  "fidtb_manifest": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/manifest.json",
+  "attribute": "synthetic_id_bucket",
+  "predicates": [
+    {
+      "id": 0,
+      "expression": "synthetic_id_bucket == 0",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 1,
+      "expression": "synthetic_id_bucket == 1",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 2,
+      "expression": "synthetic_id_bucket == 2",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 3,
+      "expression": "synthetic_id_bucket == 3",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 4,
+      "expression": "synthetic_id_bucket == 4",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 5,
+      "expression": "synthetic_id_bucket == 5",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 6,
+      "expression": "synthetic_id_bucket == 6",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 7,
+      "expression": "synthetic_id_bucket == 7",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 8,
+      "expression": "synthetic_id_bucket == 8",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 9,
+      "expression": "synthetic_id_bucket == 9",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 10,
+      "expression": "synthetic_id_bucket == 10",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 11,
+      "expression": "synthetic_id_bucket == 11",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 12,
+      "expression": "synthetic_id_bucket == 12",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 13,
+      "expression": "synthetic_id_bucket == 13",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 14,
+      "expression": "synthetic_id_bucket == 14",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 15,
+      "expression": "synthetic_id_bucket == 15",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 16,
+      "expression": "synthetic_id_bucket == 16",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 17,
+      "expression": "synthetic_id_bucket == 17",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 18,
+      "expression": "synthetic_id_bucket == 18",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 19,
+      "expression": "synthetic_id_bucket == 19",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 20,
+      "expression": "synthetic_id_bucket == 20",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 21,
+      "expression": "synthetic_id_bucket == 21",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 22,
+      "expression": "synthetic_id_bucket == 22",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 23,
+      "expression": "synthetic_id_bucket == 23",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 24,
+      "expression": "synthetic_id_bucket == 24",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 25,
+      "expression": "synthetic_id_bucket == 25",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 26,
+      "expression": "synthetic_id_bucket == 26",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 27,
+      "expression": "synthetic_id_bucket == 27",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 28,
+      "expression": "synthetic_id_bucket == 28",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 29,
+      "expression": "synthetic_id_bucket == 29",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 30,
+      "expression": "synthetic_id_bucket == 30",
+      "expected_match_count": 10000
+    },
+    {
+      "id": 31,
+      "expression": "synthetic_id_bucket == 31",
+      "expected_match_count": 10000
+    }
+  ],
+  "unique_predicate_counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "threads": 32,
+  "cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "k": 10,
+  "ef": 300,
+  "num_queries": 128,
+  "warmup": 3,
+  "runs": 100,
+  "methods": [
+    "ups_fid_shared"
+  ],
+  "uncoordinated_cache_scope": "run",
+  "recall_min": 0.955,
+  "recall_max": 0.97,
+  "trace_jobs": true
+}

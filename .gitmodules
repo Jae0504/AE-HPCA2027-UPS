@@ -1,0 +1,6 @@
+[submodule "hnswlib"]
+	path = hnswlib
+	url = https://github.com/nmslib/hnswlib.git
+[submodule "qpl"]
+	path = qpl
+	url = https://github.com/intel/qpl.git

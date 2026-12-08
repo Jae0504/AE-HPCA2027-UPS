@@ -1,0 +1,201 @@
+diff --git a/hnswlib/hnswalg.h b/hnswlib/hnswalg.h
+index 6d8f737..b25439e 100644
+--- a/hnswlib/hnswalg.h
++++ b/hnswlib/hnswalg.h
+@@ -15,6 +15,16 @@
+ #include <random>
+ #include <unordered_set>
+ 
++// Optional read-only mmap loader. It is enabled only when a consumer puts
++// overlay_only's mapped_file.hpp on the include path (figure3 does). Builds that
++// do not (e.g. the stock examples / smoke-test fixture) are unaffected.
++#if defined(__has_include)
++#  if __has_include("mapped_file.hpp")
++#    include "mapped_file.hpp"
++#    define HNSWLIB_HAVE_MMAP_LOADER 1
++#  endif
++#endif
++
+ namespace hnswlib {
+ typedef unsigned int tableint;
+ constexpr tableint kInvalidInternalId = std::numeric_limits<tableint>::max();
+@@ -76,6 +86,14 @@ class HierarchicalNSW : public AlgorithmInterface<dist_t> {
+     std::mutex deleted_elements_lock;  // lock for deleted_elements
+     std::unordered_set<tableint> deleted_elements;  // contains internal ids of deleted elements
+ 
++    // When false, data_level0_memory_ and the per-element linkLists_[i] bytes live
++    // inside a read-only mmap (see loadIndexReadOnly) and must NOT be free()d.
++    // Stays true on the normal (owning) load/build path.
++    bool owns_backing_memory_{true};
++#ifdef HNSWLIB_HAVE_MMAP_LOADER
++    std::unique_ptr<overlay_only::MappedFile> mapped_index_{nullptr};
++#endif
++
+ 
+     HierarchicalNSW(SpaceInterface<dist_t> *s) {
+     }
+@@ -159,18 +177,28 @@ class HierarchicalNSW : public AlgorithmInterface<dist_t> {
+     }
+ 
+     void clear() {
+-        free(data_level0_memory_);
+-        data_level0_memory_ = nullptr;
+-        for (tableint i = 0; i < cur_element_count; i++) {
+-            if (element_levels_[i] > 0)
+-                free(linkLists_[i]);
++        // Only the owning path allocated data_level0_memory_ and the per-element
++        // linklist bytes. In the read-only mmap path those live inside the mapping,
++        // so freeing them would corrupt the heap / double-free the mapping.
++        if (owns_backing_memory_) {
++            free(data_level0_memory_);
++            for (tableint i = 0; i < cur_element_count; i++) {
++                if (element_levels_[i] > 0)
++                    free(linkLists_[i]);
++            }
+         }
++        data_level0_memory_ = nullptr;
++        // The linkLists_ pointer ARRAY itself is always our own allocation.
+         if (linkLists_) {
+             free(linkLists_);
+         }
+         linkLists_ = nullptr;
+         cur_element_count = 0;
+         visited_list_pool_.reset(nullptr);
++#ifdef HNSWLIB_HAVE_MMAP_LOADER
++        mapped_index_.reset();  // munmap, if any
++#endif
++        owns_backing_memory_ = true;
+     }
+ 
+ 
+@@ -924,6 +952,130 @@ class HierarchicalNSW : public AlgorithmInterface<dist_t> {
+     }
+ 
+ 
++#ifdef HNSWLIB_HAVE_MMAP_LOADER
++    // Read-only loader that maps the serialized index (PROT_READ, MAP_SHARED) and
++    // points the graph structures directly into the mapping. It performs NO
++    // ~file-sized anonymous allocation and NO graph copy, so a huge index (e.g.
++    // SIFT1B, ~500 GB) can be opened without OOM. The resulting index supports
++    // only read operations (setEf / searchKnn); insertions/deletions are invalid.
++    //
++    // lean=true additionally skips everything that is O(nodes) but unused by a
++    // pure internal-id traversal: label_lookup_ (~50 GB for 1B nodes),
++    // link_list_locks_ (~40 GB), and the per-node label/deleted-flag scan, which
++    // would fault the whole level-0 block (the entire file) into the page cache.
++    // In lean mode searchKnn/getDataByLabel/markDelete must NOT be used; only
++    // get_linklist*/getDataByInternalId/isMarkedDeleted on internal ids are valid.
++    void loadIndexReadOnly(const std::string &location, SpaceInterface<dist_t> *space,
++                           bool lean = false) {
++        clear();
++
++        auto mapped = std::make_unique<overlay_only::MappedFile>(location);
++        const char *base = mapped->data;
++        const size_t file_size = mapped->size;
++        // Header layout (hnswlib serialization), total 96 bytes before level-0:
++        //   size_t offsetLevel0_, max_elements_(capacity), cur_element_count(nodes),
++        //   size_t size_data_per_element_, label_offset_, offsetData_,
++        //   int maxlevel_, unsigned enterpoint_node_,
++        //   size_t maxM_, maxM0_, M_, double mult_, size_t ef_construction_.
++        constexpr size_t kHeaderBytes = 96;
++        if (file_size < kHeaderBytes)
++            HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: file too small for header");
++
++        size_t stored_capacity = 0, nodes = 0;
++        int stored_maxlevel = 0;
++        unsigned int stored_entrypoint = 0;
++        memcpy(&offsetLevel0_,          base + 0,  sizeof(size_t));
++        memcpy(&stored_capacity,        base + 8,  sizeof(size_t));
++        memcpy(&nodes,                  base + 16, sizeof(size_t));
++        memcpy(&size_data_per_element_, base + 24, sizeof(size_t));
++        memcpy(&label_offset_,          base + 32, sizeof(size_t));
++        memcpy(&offsetData_,            base + 40, sizeof(size_t));
++        memcpy(&stored_maxlevel,        base + 48, sizeof(int));
++        memcpy(&stored_entrypoint,      base + 52, sizeof(unsigned int));
++        memcpy(&maxM_,                  base + 56, sizeof(size_t));
++        memcpy(&maxM0_,                 base + 64, sizeof(size_t));
++        memcpy(&M_,                     base + 72, sizeof(size_t));
++        memcpy(&mult_,                  base + 80, sizeof(double));
++        memcpy(&ef_construction_,       base + 88, sizeof(size_t));
++        maxlevel_ = stored_maxlevel;
++        enterpoint_node_ = stored_entrypoint;
++
++        if (nodes == 0 || stored_capacity < nodes || size_data_per_element_ == 0)
++            HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: invalid/empty HNSW header");
++
++        data_size_ = space->get_data_size();
++        if (label_offset_ < offsetData_ || label_offset_ - offsetData_ != data_size_)
++            HNSWLIB_THROW_RUNTIME_ERROR("Index vector width differs from the distance space");
++        fstdistfunc_ = space->get_dist_func();
++        dist_func_param_ = space->get_dist_func_param();
++
++        // The file stores exactly `nodes` level-0 records (saveIndex writes
++        // cur_element_count), so cap max_elements_ to nodes for read-only use.
++        max_elements_ = nodes;
++        size_links_per_element_ = maxM_ * sizeof(tableint) + sizeof(linklistsizeint);
++        size_links_level0_ = maxM0_ * sizeof(tableint) + sizeof(linklistsizeint);
++        revSize_ = 1.0 / mult_;
++        ef_ = 10;
++        num_deleted_ = 0;
++
++        if (offsetLevel0_ + size_links_level0_ > offsetData_ || offsetData_ >= label_offset_)
++            HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: invalid level-0 layout");
++        if (nodes > (file_size - kHeaderBytes) / size_data_per_element_)
++            HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: file shorter than level-0 block");
++
++        // Hand ownership of the mapping to the index and point level-0 into it.
++        mapped_index_ = std::move(mapped);
++        owns_backing_memory_ = false;
++        data_level0_memory_ = mapped_index_->data + kHeaderBytes;
++
++        // linkLists_ is our own pointer ARRAY; each entry points INTO the mapping.
++        linkLists_ = (char **) calloc(nodes, sizeof(char *));
++        if (linkLists_ == nullptr)
++            HNSWLIB_THROW_RUNTIME_ERROR("Not enough memory: read-only linklist pointer array");
++        element_levels_.assign(nodes, 0);
++        if (lean) {
++            std::vector<std::mutex>().swap(link_list_locks_);
++            // Search touches a handful of random records: disable readahead so
++            // each fault maps one page instead of pulling in neighbouring MBs.
++            ::madvise(mapped_index_->data, file_size, MADV_RANDOM);
++        } else {
++            std::vector<std::mutex>(nodes).swap(link_list_locks_);
++        }
++        std::vector<std::mutex>(MAX_LABEL_OPERATION_LOCKS).swap(label_op_locks_);
++        visited_list_pool_.reset(new VisitedListPool(1, nodes));
++
++        // Upper-layer link lists follow the level-0 block, each prefixed by a
++        // uint32 byte count. Walk them in place and record pointers/levels.
++        const char *end = mapped_index_->data + file_size;
++        char *cursor = data_level0_memory_ + nodes * size_data_per_element_;
++        for (size_t i = 0; i < nodes; i++) {
++            if (end - cursor < (std::ptrdiff_t) sizeof(unsigned int))
++                HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: truncated upper-layer record");
++            unsigned int link_bytes = 0;
++            memcpy(&link_bytes, cursor, sizeof(unsigned int));
++            cursor += sizeof(unsigned int);
++            if (link_bytes) {
++                if (link_bytes > (size_t)(end - cursor) ||
++                    link_bytes % size_links_per_element_ != 0)
++                    HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: invalid upper-layer record");
++                linkLists_[i] = cursor;
++                element_levels_[i] = (int) (link_bytes / size_links_per_element_);
++                cursor += link_bytes;
++            }
++            if (lean) continue;  // do not touch the level-0 record of node i
++            label_lookup_[getExternalLabel(i)] = (tableint) i;
++            if (isMarkedDeleted(i)) {
++                num_deleted_ += 1;
++                if (allow_replace_deleted_) deleted_elements.insert(i);
++            }
++        }
++        if (cursor != end)
++            HNSWLIB_THROW_RUNTIME_ERROR("Cannot load index: unexpected trailing graph bytes");
++        cur_element_count = nodes;
++    }
++#endif  // HNSWLIB_HAVE_MMAP_LOADER
++
++
+     template<typename data_t>
+     std::vector<data_t>
+     getDataByLabel(labeltype label) const {

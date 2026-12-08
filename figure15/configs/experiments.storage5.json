@@ -1,0 +1,923 @@
+{
+  "k": 10,
+  "cpu": 8,
+  "numa": 0,
+  "expected_iaa_engines": 8,
+  "repeats": 3,
+  "warmup_datasets": ["sift1b"],
+  "query_counts": {
+    "sift1b": 100,
+    "arxiv": 20,
+    "laion": 100,
+    "hnm": 100,
+    "sift1m": 100
+  },
+  "conditions": [
+    {
+      "name": "sift1b_pct1",
+      "dataset": "sift1b",
+      "n": 1000000000,
+      "dim": 128,
+      "graph": "/storage5/jykang5/graphs/sift1b_m44_efc200.bin",
+      "queries": "/storage5/jykang5/query/sift1b_query.bvecs",
+      "fid": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/sift1b_synthetic_id_bucket_fid.bin",
+      "tb": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/sift1b_synthetic_id_bucket_tb.bin",
+      "manifest": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/manifest.json",
+      "field": "synthetic_id_bucket",
+      "gid": 99,
+      "eligible": 10000000,
+      "predicate": "synthetic_id_bucket == 99",
+      "gt": "/storage5/jykang5/groundtruth_gen/sift1b/gt_1pct_k10.ivecs",
+      "gt_format": "ivecs",
+      "fid_block_bytes": 1572864,
+      "tb_block_bytes": 1572864,
+      "selectivity_pct": 1,
+      "nfilters": 100,
+      "ef_sweeps": {
+        "hnswlib": [
+          6,
+          12,
+          14,
+          20
+        ],
+        "overlay-only": [
+          608,
+          672,
+          800,
+          1040,
+          1280,
+          1600,
+          1920
+        ],
+        "overlay-sw": [
+          608,
+          672,
+          800,
+          1040,
+          1280,
+          1600,
+          1920
+        ],
+        "ups-immediate": [
+          608,
+          672,
+          800,
+          1040,
+          1280,
+          1600,
+          1920
+        ],
+        "ups": [
+          608,
+          672,
+          800,
+          1040,
+          1280,
+          1600,
+          1920
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "fid_block_bytes": 1572864,
+          "tb_block_bytes": 1572864
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "synthetic_id_bucket": {
+            "fid": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/sift1b_synthetic_id_bucket_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/sift1b/n_filter_100/sift1b_synthetic_id_bucket_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "sift1b_pct1",
+          "overlay": "synthetic_id_bucket",
+          "groups": [
+            99
+          ],
+          "ground_truth_mode": "file"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "sift1b_pct10",
+      "dataset": "sift1b",
+      "n": 1000000000,
+      "dim": 128,
+      "graph": "/storage5/jykang5/graphs/sift1b_m44_efc200.bin",
+      "queries": "/storage5/jykang5/query/sift1b_query.bvecs",
+      "fid": "/storage5/jykang5/fid_tb/sift1b/n_filter_10/sift1b_synthetic_id_bucket_fid.bin",
+      "tb": "/storage5/jykang5/fid_tb/sift1b/n_filter_10/sift1b_synthetic_id_bucket_tb.bin",
+      "manifest": "/storage5/jykang5/fid_tb/sift1b/n_filter_10/manifest.json",
+      "field": "synthetic_id_bucket",
+      "gid": 9,
+      "eligible": 100000000,
+      "predicate": "synthetic_id_bucket == 9",
+      "gt": "/storage5/jykang5/groundtruth_gen/sift1b/gt_10pct_k10.ivecs",
+      "gt_format": "ivecs",
+      "fid_block_bytes": 131072,
+      "tb_block_bytes": 1048576,
+      "selectivity_pct": 10,
+      "nfilters": 10,
+      "ef_sweeps": {
+        "hnswlib": [
+          20,
+          24,
+          32,
+          40,
+          48,
+          56
+        ],
+        "overlay-only": [
+          6800,
+          8000,
+          9600,
+          12800,
+          16000,
+          22400
+        ],
+        "overlay-sw": [
+          6800,
+          8000,
+          9600,
+          12800,
+          16000,
+          22400
+        ],
+        "ups-immediate": [
+          6800,
+          8000,
+          9600,
+          12800,
+          16000,
+          22400
+        ],
+        "ups": [
+          6800,
+          8000,
+          9600,
+          12800,
+          16000,
+          22400
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "fid_block_bytes": 131072,
+          "tb_block_bytes": 1048576
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "synthetic_id_bucket": {
+            "fid": "/storage5/jykang5/fid_tb/sift1b/n_filter_10/sift1b_synthetic_id_bucket_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/sift1b/n_filter_10/sift1b_synthetic_id_bucket_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "sift1b_pct10",
+          "overlay": "synthetic_id_bucket",
+          "groups": [
+            9
+          ],
+          "ground_truth_mode": "file"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "arxiv_EPTCS",
+      "dataset": "arxiv",
+      "n": 2735264,
+      "dim": 4096,
+      "graph": "/storage5/jykang5/graphs/arxive_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/arxiv_query.fvecs",
+      "fid": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_fid.search_compatible.bin",
+      "tb": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_tb.search_compatible.bin",
+      "manifest": "/storage5/jykang5/fid_tb/arxiv/manifest_search_compatible.json",
+      "field": "submitter",
+      "gid": 1,
+      "eligible": 3995,
+      "predicate": "submitter == \"EPTCS\"",
+      "gt": "/fast-lab-share/jykang5/HPCA_revision/experiments/h_m_sensitivity/arxiv/data/EPTCS/gt.bin",
+      "gt_format": "bin",
+      "fid_block_bytes": 32768,
+      "tb_block_bytes": 1048576,
+      "selectivity_pct": 0.1,
+      "payload": "/fast-lab-share/jykang5/arxive_dataset/original_dataset/database_attributes.jsonl",
+      "ef_sweeps": {
+        "hnswlib": [
+          1
+        ],
+        "overlay-only": [
+          130,
+          160,
+          200,
+          240,
+          340
+        ],
+        "overlay-sw": [
+          130,
+          160,
+          200,
+          240,
+          340
+        ],
+        "ups-immediate": [
+          130,
+          160,
+          200,
+          240,
+          340
+        ],
+        "ups": [
+          130,
+          160,
+          200,
+          240,
+          340
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "fid_block_bytes": 65536,
+          "tb_block_bytes": 1048576
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "submitter": {
+            "fid": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_fid.search_compatible.bin",
+            "tb": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_tb.search_compatible.bin"
+          }
+        },
+        "condition": {
+          "name": "arxiv_EPTCS",
+          "overlay": "submitter",
+          "groups": [
+            1
+          ],
+          "ground_truth_mode": "file"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "arxiv_null",
+      "dataset": "arxiv",
+      "n": 2735264,
+      "dim": 4096,
+      "graph": "/storage5/jykang5/graphs/arxive_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/arxiv_query.fvecs",
+      "fid": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_fid.search_compatible.bin",
+      "tb": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_tb.search_compatible.bin",
+      "manifest": "/storage5/jykang5/fid_tb/arxiv/manifest_search_compatible.json",
+      "field": "submitter",
+      "gid": 0,
+      "eligible": 15189,
+      "predicate": "submitter == null",
+      "gt": "/fast-lab-share/jykang5/HPCA_revision/experiments/h_m_sensitivity/arxiv/data/null/gt.bin",
+      "gt_format": "bin",
+      "fid_block_bytes": 32768,
+      "tb_block_bytes": 1048576,
+      "selectivity_pct": 0.6,
+      "payload": "/fast-lab-share/jykang5/arxive_dataset/original_dataset/database_attributes.jsonl",
+      "ef_sweeps": {
+        "hnswlib": [
+          1,
+          13,
+          16,
+          20
+        ],
+        "overlay-only": [
+          70,
+          80,
+          120,
+          130,
+          160
+        ],
+        "overlay-sw": [
+          70,
+          80,
+          120,
+          130,
+          160
+        ],
+        "ups-immediate": [
+          70,
+          80,
+          120,
+          130,
+          160
+        ],
+        "ups": [
+          70,
+          80,
+          120,
+          130,
+          160
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "fid_block_bytes": 65536,
+          "tb_block_bytes": 1048576
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "submitter": {
+            "fid": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_fid.search_compatible.bin",
+            "tb": "/storage5/jykang5/fid_tb/arxiv/submitter_exact_match_submitter_tb.search_compatible.bin"
+          }
+        },
+        "condition": {
+          "name": "arxiv_null",
+          "overlay": "submitter",
+          "groups": [
+            0
+          ],
+          "ground_truth_mode": "file"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "laion_pct1",
+      "dataset": "laion",
+      "dataset_type": "laion",
+      "n": 100000,
+      "dim": 512,
+      "graph": "/storage5/jykang5/graphs/laion_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/laion_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/laion/manifest.json",
+      "predicate": "original_width >= 958 AND original_width <= 965",
+      "eligible": 1000,
+      "fid_block_bytes": 8192,
+      "tb_block_bytes": 131072,
+      "payload": "/storage5/jykang5/fid_tb/laion/laion_payloads.jsonl",
+      "payload_order": "hnsw_internal_id",
+      "fid_representation": "numeric_float32_bits_as_u32",
+      "selectivity_pct": 1,
+      "ef_sweeps": {
+        "hnswlib": [
+          4
+        ],
+        "overlay-only": [
+          96,
+          128,
+          160,
+          200,
+          256,
+          320,
+          384
+        ],
+        "overlay-sw": [
+          96,
+          128,
+          160,
+          200,
+          256,
+          320,
+          384
+        ],
+        "ups-immediate": [
+          96,
+          128,
+          160,
+          200,
+          256,
+          320,
+          384
+        ],
+        "ups": [
+          96,
+          128,
+          160,
+          200,
+          256,
+          320,
+          384
+        ]
+      },
+      "method_parameters": {},
+      "overlay": {
+        "overlays": {
+          "original_width": {
+            "fid": "/storage5/jykang5/fid_tb/laion/laion_original_width_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/laion/laion_original_width_tb.bin",
+            "numeric": {
+              "payload": "/storage5/jykang5/fid_tb/laion/laion_payloads.jsonl",
+              "field": "original_width",
+              "min_value": 18.0,
+              "max_value": 16300.0,
+              "bins": 255
+            }
+          }
+        },
+        "condition": {
+          "name": "laion_pct1",
+          "filter": "original_width >= 958 AND original_width <= 965",
+          "ground_truth_mode": "compute",
+          "ef_search": [
+            96,
+            128,
+            160,
+            200,
+            256,
+            320,
+            384
+          ],
+          "overlay": "original_width",
+          "groups": [
+            14
+          ],
+          "range": [
+            958,
+            965
+          ],
+          "expected_match_count": 1000,
+          "ground_truth_source": "overlay_internal_id"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "laion_pct10",
+      "dataset": "laion",
+      "dataset_type": "laion",
+      "n": 100000,
+      "dim": 512,
+      "graph": "/storage5/jykang5/graphs/laion_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/laion_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/laion/manifest.json",
+      "predicate": "original_width >= 598 AND original_width <= 769",
+      "eligible": 10000,
+      "fid_block_bytes": 8192,
+      "tb_block_bytes": 131072,
+      "payload": "/storage5/jykang5/fid_tb/laion/laion_payloads.jsonl",
+      "payload_order": "hnsw_internal_id",
+      "fid_representation": "numeric_float32_bits_as_u32",
+      "selectivity_pct": 10,
+      "ef_sweeps": {
+        "hnswlib": [
+          4
+        ],
+        "overlay-only": [
+          256,
+          288,
+          320,
+          384,
+          512,
+          640,
+          756,
+          820,
+          884
+        ],
+        "overlay-sw": [
+          256,
+          288,
+          320,
+          384,
+          512,
+          640,
+          756,
+          820,
+          884
+        ],
+        "ups-immediate": [
+          256,
+          288,
+          320,
+          384,
+          512,
+          640,
+          756,
+          820,
+          884
+        ],
+        "ups": [
+          256,
+          288,
+          320,
+          384,
+          512,
+          640,
+          756,
+          820,
+          884
+        ]
+      },
+      "method_parameters": {},
+      "overlay": {
+        "overlays": {
+          "original_width": {
+            "fid": "/storage5/jykang5/fid_tb/laion/laion_original_width_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/laion/laion_original_width_tb.bin",
+            "numeric": {
+              "payload": "/storage5/jykang5/fid_tb/laion/laion_payloads.jsonl",
+              "field": "original_width",
+              "min_value": 18.0,
+              "max_value": 16300.0,
+              "bins": 255
+            }
+          }
+        },
+        "condition": {
+          "name": "laion_pct10",
+          "filter": "original_width >= 598 AND original_width <= 769",
+          "ground_truth_mode": "compute",
+          "ef_search": [
+            256,
+            288,
+            320,
+            384,
+            512,
+            640,
+            756,
+            820,
+            884
+          ],
+          "overlay": "original_width",
+          "groups": [
+            9,
+            10,
+            11
+          ],
+          "range": [
+            598,
+            769
+          ],
+          "expected_match_count": 10000,
+          "ground_truth_source": "overlay_internal_id"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "hnm_pct1",
+      "dataset": "hnm",
+      "dataset_type": "hnm",
+      "n": 105100,
+      "dim": 2048,
+      "graph": "/storage5/jykang5/graphs/hnm_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/hnm_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/hnm/manifest.json",
+      "predicate": "department_name == 'Baby Toys/Acc' AND garment_group_name == 'Accessories'",
+      "eligible": 1052,
+      "fid_block_bytes": 8192,
+      "tb_block_bytes": 131072,
+      "payload": "/storage5/jykang5/fid_tb/hnm/hnm_payloads.jsonl",
+      "payload_order": "hnsw_internal_id",
+      "selectivity_pct": 1,
+      "ef_sweeps": {
+        "hnswlib": [
+          4
+        ],
+        "overlay-only": [
+          9,
+          10,
+          16,
+          24
+        ],
+        "overlay-sw": [
+          9,
+          10,
+          16,
+          24
+        ],
+        "ups-immediate": [
+          9,
+          10,
+          16,
+          24
+        ],
+        "ups": [
+          9,
+          10,
+          16,
+          24
+        ]
+      },
+      "method_parameters": {},
+      "overlay": {
+        "overlays": {
+          "department_name": {
+            "fid": "/storage5/jykang5/fid_tb/hnm/hnm_department_name_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/hnm/hnm_department_name_tb.bin"
+          },
+          "garment_group_name": {
+            "fid": "/storage5/jykang5/fid_tb/hnm/hnm_garment_group_name_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/hnm/hnm_garment_group_name_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "hnm_pct1",
+          "filter": "department_name == 'Baby Toys/Acc' AND garment_group_name == 'Accessories'",
+          "ground_truth_mode": "compute",
+          "ef_search": [
+            9,
+            10,
+            16,
+            24
+          ],
+          "op": "and",
+          "predicates": [
+            {
+              "overlay": "department_name",
+              "groups": [
+                23
+              ],
+              "field": "department_name",
+              "equals": "Baby Toys/Acc"
+            },
+            {
+              "overlay": "garment_group_name",
+              "groups": [
+                0
+              ],
+              "field": "garment_group_name",
+              "equals": "Accessories"
+            }
+          ],
+          "expected_match_count": 1052,
+          "ground_truth_source": "overlay_internal_id"
+        },
+        "search_stop_mode": "distance_bound"
+      }
+    },
+    {
+      "name": "hnm_pct10",
+      "dataset": "hnm",
+      "dataset_type": "hnm",
+      "n": 105100,
+      "dim": 2048,
+      "graph": "/storage5/jykang5/graphs/hnm_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/hnm_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/hnm/manifest.json",
+      "predicate": "department_name == 'Blouse' OR garment_group_name == 'Jersey Basic'",
+      "eligible": 10447,
+      "fid_block_bytes": 8192,
+      "tb_block_bytes": 131072,
+      "payload": "/storage5/jykang5/fid_tb/hnm/hnm_payloads.jsonl",
+      "payload_order": "hnsw_internal_id",
+      "selectivity_pct": 10,
+      "ef_sweeps": {
+        "hnswlib": [
+          4,
+          12,
+          16,
+          48
+        ],
+        "overlay-only": [
+          36,
+          64,
+          96,
+          128,
+          400
+        ],
+        "overlay-sw": [
+          36,
+          64,
+          96,
+          128,
+          400
+        ],
+        "ups-immediate": [
+          36,
+          64,
+          96,
+          128,
+          400
+        ],
+        "ups": [
+          36,
+          64,
+          96,
+          128,
+          400
+        ]
+      },
+      "method_parameters": {},
+      "overlay": {
+        "overlays": {
+          "department_name": {
+            "fid": "/storage5/jykang5/fid_tb/hnm/hnm_department_name_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/hnm/hnm_department_name_tb.bin"
+          },
+          "garment_group_name": {
+            "fid": "/storage5/jykang5/fid_tb/hnm/hnm_garment_group_name_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/hnm/hnm_garment_group_name_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "hnm_pct10",
+          "filter": "department_name == 'Blouse' OR garment_group_name == 'Jersey Basic'",
+          "ground_truth_mode": "compute",
+          "ef_search": [
+            36,
+            64,
+            96,
+            128,
+            400
+          ],
+          "op": "or",
+          "predicates": [
+            {
+              "overlay": "department_name",
+              "groups": [
+                33
+              ],
+              "field": "department_name",
+              "equals": "Blouse"
+            },
+            {
+              "overlay": "garment_group_name",
+              "groups": [
+                5
+              ],
+              "field": "garment_group_name",
+              "equals": "Jersey Basic"
+            }
+          ],
+          "expected_match_count": 10447,
+          "ground_truth_source": "overlay_internal_id"
+        },
+        "search_stop_mode": "distance_bound"
+      }
+    },
+    {
+      "name": "sift1m_pct1",
+      "dataset": "sift1m",
+      "dataset_type": "sift1m",
+      "n": 1000000,
+      "dim": 128,
+      "graph": "/storage5/jykang5/graphs/sift_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/sift1m_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/manifest.json",
+      "predicate": "synthetic_id_bucket == 99",
+      "eligible": 10000,
+      "fid_block_bytes": 131072,
+      "tb_block_bytes": 16384,
+      "gid": 99,
+      "fid": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/sift1m_synthetic_id_bucket_fid.bin",
+      "selectivity_pct": 1,
+      "nfilters": 100,
+      "tb": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/sift1m_synthetic_id_bucket_tb.bin",
+      "ef_sweeps": {
+        "hnswlib": [
+          4
+        ],
+        "overlay-only": [
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          224
+        ],
+        "overlay-sw": [
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          224,
+          256
+        ],
+        "ups-immediate": [
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          224
+        ],
+        "ups": [
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          224
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "tb_block_bytes": 131072
+        },
+        "ups": {
+          "tb_block_bytes": 131072
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "synthetic_id_bucket": {
+            "fid": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/sift1m_synthetic_id_bucket_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/sift1m/n_filter_100/sift1m_synthetic_id_bucket_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "sift1m_pct1",
+          "overlay": "synthetic_id_bucket",
+          "groups": [
+            99
+          ],
+          "ground_truth_mode": "compute"
+        },
+        "search_stop_mode": "result_count"
+      }
+    },
+    {
+      "name": "sift1m_pct10",
+      "dataset": "sift1m",
+      "dataset_type": "sift1m",
+      "n": 1000000,
+      "dim": 128,
+      "graph": "/storage5/jykang5/graphs/sift_m128_efc200.bin",
+      "queries": "/storage5/jykang5/query/sift1m_query.fvecs",
+      "manifest": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/manifest.json",
+      "predicate": "synthetic_id_bucket == 9",
+      "eligible": 100000,
+      "fid_block_bytes": 131072,
+      "tb_block_bytes": 16384,
+      "gid": 9,
+      "fid": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/sift1m_synthetic_id_bucket_fid.bin",
+      "selectivity_pct": 10,
+      "nfilters": 10,
+      "tb": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/sift1m_synthetic_id_bucket_tb.bin",
+      "ef_sweeps": {
+        "hnswlib": [
+          24
+        ],
+        "overlay-only": [
+          1000,
+          1200,
+          1600,
+          1800,
+          2200,
+          2600,
+          3200
+        ],
+        "overlay-sw": [
+          1000,
+          1200,
+          1600,
+          1800,
+          2200,
+          2600,
+          3200
+        ],
+        "ups-immediate": [
+          1000,
+          1200,
+          1600,
+          1800,
+          2200,
+          2600,
+          3200
+        ],
+        "ups": [
+          1000,
+          1200,
+          1600,
+          1800,
+          2200,
+          2600,
+          3200
+        ]
+      },
+      "method_parameters": {
+        "overlay-sw": {
+          "tb_block_bytes": 131072
+        },
+        "ups": {
+          "tb_block_bytes": 131072
+        }
+      },
+      "overlay": {
+        "overlays": {
+          "synthetic_id_bucket": {
+            "fid": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/sift1m_synthetic_id_bucket_fid.bin",
+            "tb": "/storage5/jykang5/fid_tb/sift1m/n_filter_10/sift1m_synthetic_id_bucket_tb.bin"
+          }
+        },
+        "condition": {
+          "name": "sift1m_pct10",
+          "overlay": "synthetic_id_bucket",
+          "groups": [
+            9
+          ],
+          "ground_truth_mode": "compute"
+        },
+        "search_stop_mode": "result_count"
+      }
+    }
+  ]
+}

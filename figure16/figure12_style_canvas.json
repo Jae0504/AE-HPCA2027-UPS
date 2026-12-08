@@ -1,0 +1,26 @@
+{
+  "figure_inches": [
+    6.29,
+    1.96
+  ],
+  "png_pixels": [
+    1258,
+    392
+  ],
+  "dpi": 200,
+  "font": "Arial Bold",
+  "font_pt": 12,
+  "style_reference": {
+    "path": "/home/jykang5/HPCA_revision/results/Figure 12 (latency based on threshold)/plot_sync_breakdown.py",
+    "sha256": "cc1329c3092bebab287e55efd4a3f7007aeb3064e4a87ae1003257b9af3aff8e"
+  },
+  "canvas_reference": {
+    "path": "/home/jykang5/HPCA_revision/results/Figure 12 (latency based on threshold)/out/sync_breakdown.pdf",
+    "sha256": "48f52a98ea3ee6ab3f473b4ba389d151a57545e5cee49f1c9c17a3a691dd8493"
+  },
+  "provenance": "Preserved exported Figure12 canvas; original reference directory unavailable on this host.",
+  "prior_manifest": {
+    "path": "/home/jykang5/HPCA27_revision/results/query_time_decomposition/direct_tb_output_20261006/previous/figure12_style/figure12_style_average_percent.json",
+    "sha256": "f97f3ec3da52102baf96e9680700433c51804cf7e689deb419f3ccef45f3fce1"
+  }
+}

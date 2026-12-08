@@ -1,0 +1,144 @@
+{
+  "description": "Table 5: energy per query over the search call only. Conditions, data and binaries are figure15's (figure15/configs/experiments.storage5.json); the overrides below restore the settings of the original energy runs (gnr1_hpca_revision experiments/energy_query and results/power_consumption): one efSearch per condition, 100 queries (arXiv 10), SIFT1M UPS TB block 16 KiB, SIFT1B 10% FID/TB blocks 1.5 MiB. SIFT1B 10% uses /storage5 n_filter_10 (= spr4_storage sift1b_merge_factor2); the original's sift1b_isolated_factor750_ep4 is not available on this server.",
+  "base_config": "../../figure15/configs/experiments.storage5.json",
+  "methods": [
+    "overlay-only",
+    "overlay-sw",
+    "ups"
+  ],
+  "repeats": 3,
+  "warmup_repeats": {
+    "sift1m": 1,
+    "sift1b": 1,
+    "laion": 1,
+    "hnm": 1,
+    "arxiv": 1
+  },
+  "conditions": [
+    {
+      "name": "sift1m_pct1",
+      "ef": 112,
+      "queries": 100,
+      "method_parameters": {
+        "ups": {
+          "tb_block_bytes": 16384
+        }
+      }
+    },
+    {
+      "name": "sift1m_pct10",
+      "ef": 1000,
+      "queries": 100,
+      "method_parameters": {
+        "ups": {
+          "tb_block_bytes": 16384
+        }
+      }
+    },
+    {
+      "name": "laion_pct1",
+      "ef": 96,
+      "queries": 100
+    },
+    {
+      "name": "laion_pct10",
+      "ef": 256,
+      "queries": 100
+    },
+    {
+      "name": "hnm_pct1",
+      "ef": 9,
+      "queries": 100
+    },
+    {
+      "name": "hnm_pct10",
+      "ef": 36,
+      "queries": 100
+    },
+    {
+      "name": "arxiv_EPTCS",
+      "ef": 340,
+      "queries": 10
+    },
+    {
+      "name": "arxiv_null",
+      "ef": 160,
+      "queries": 10
+    },
+    {
+      "name": "sift1b_pct1",
+      "ef": 1920,
+      "queries": 100
+    },
+    {
+      "name": "sift1b_pct10",
+      "ef": 16000,
+      "queries": 100,
+      "fid_block_bytes": 1572864,
+      "tb_block_bytes": 1572864,
+      "method_parameters": {
+        "overlay-sw": {
+          "fid_block_bytes": 1572864,
+          "tb_block_bytes": 1572864
+        }
+      }
+    }
+  ],
+  "paper": {
+    "unit": "J/query",
+    "source": "paper Table 5 (tab:energy_consumption)",
+    "note": "In the original runs SIFT1M/LAION/H&M were measured over the full query loop incl. GT/recall and SIFT1B/arXiv over the search call only, on another server.",
+    "values": {
+      "sift1m_pct1": {
+        "overlay-only": 0.0585,
+        "overlay-sw": 0.101,
+        "ups": 0.0802
+      },
+      "sift1b_pct1": {
+        "overlay-only": 2.94,
+        "overlay-sw": 159,
+        "ups": 11.0
+      },
+      "laion_pct1": {
+        "overlay-only": 0.0565,
+        "overlay-sw": 0.105,
+        "ups": 0.075
+      },
+      "hnm_pct1": {
+        "overlay-only": 0.17,
+        "overlay-sw": 0.339,
+        "ups": 0.185
+      },
+      "arxiv_EPTCS": {
+        "overlay-only": 2.57,
+        "overlay-sw": 4.18,
+        "ups": 2.64
+      },
+      "sift1m_pct10": {
+        "overlay-only": 0.477,
+        "overlay-sw": 0.736,
+        "ups": 0.487
+      },
+      "sift1b_pct10": {
+        "overlay-only": 8.35,
+        "overlay-sw": 129,
+        "ups": 12.1
+      },
+      "laion_pct10": {
+        "overlay-only": 0.141,
+        "overlay-sw": 0.232,
+        "ups": 0.154
+      },
+      "hnm_pct10": {
+        "overlay-only": 0.585,
+        "overlay-sw": 1.38,
+        "ups": 0.595
+      },
+      "arxiv_null": {
+        "overlay-only": 7.82,
+        "overlay-sw": 12.8,
+        "ups": 8.08
+      }
+    }
+  }
+}
